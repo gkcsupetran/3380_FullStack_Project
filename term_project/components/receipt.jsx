@@ -2,7 +2,7 @@ import React from "react";
 
 const Receipt = ({orderData, onBack}) => {
     if(!orderData) {return <div className = "receipt"> No receipt data available. </div>}
-    const { id, client, serviceType, route, cargoWeight, driver, vehicle, cost, taxRate } = orderData;
+    const { _id, client, serviceType, route, cargo, driver, vehicle, cost, taxRate } = orderData;
 
     //Calculate Totals
     const subtotal = cost;
@@ -10,19 +10,23 @@ const Receipt = ({orderData, onBack}) => {
     const finalAmount = subtotal + taxAmount;
     const currencyFormat = (amount) => `$${amount.toFixed(2)}`;
 
+    const clientName = client?.name || client;
+    const driverName = driver?.name || driver;
+    const vehicleName = vehicle?.type || vehicle;
+
     return ( 
         <div className = "receipt">
             <h2 className = "receipt-title"> Official Transport Receipt </h2>
             <div className = "receipt-id">
-                <p><b> Receipt ID: </b> {id} </p>
+                <p><b> Receipt ID: </b> {_id} </p>
             </div>
 
             <div className = "receipt-clientInfo">
                 <h3>Client & Service</h3>
-                <p><b>Client:</b> {client} </p>
+                <p><b>Client:</b> {clientName} </p>
                 <p><b>Service:</b> {serviceType} </p>
                 <p><b>Route:</b> {route} </p>
-                <p><b>Cargo Weight:</b> {cargoWeight} </p>
+                <p><b>Cargo:</b> {cargo} </p>
             </div>
 
             <div className = "receipt-driverInfo">

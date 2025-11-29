@@ -34,7 +34,7 @@ vehiclesRoutes.post("/", async (req, res) => {
         const vehicle = new Vehicle(req.body);
         const saveDoc = await vehicle.save();
 
-        const pendingOrder = await Order.findOne({ status: "pending" }).sort({ createAt: 1 });
+        const pendingOrder = await Order.findOne({ status: "pending" }).sort({ createdAt: 1 });
         const availableDriver = await Driver.findOne({ availability: true });
 
         if (pendingOrder && availableDriver) {

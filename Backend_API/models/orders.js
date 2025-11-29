@@ -16,6 +16,8 @@ const orderSchema = new mongoose.Schema({
         required: true
     },
     status: { type: String, enum: ['pending', 'in_progress', 'completed', 'canceled'], default: 'pending' },
+    cost: { type: Number, default: 0 },         
+    taxRate: { type: Number, default: 0.05 },
     createdAt: { type: Date, default: Date.now }
 });
 

@@ -1,13 +1,37 @@
 import OrderDetails from './orderDetails.jsx';
-import Orders from './order';
+import Orders from './order.jsx';
 import Receipt from './receipt.jsx';
-import { useState } from 'react';
-import {orders as orderList} from './orderList.js';
+import { useState, useEffect } from 'react'; 
 
 const OrderSummary = () => {
-    const [orders, setOrders] = useState(orderList);
+    // 1. Add loading and error states for API fetching
+    const [orders, setOrders] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
     const [view, setView] = useState(null);
     const [selectedOrder, setSelectedOrder] = useState(null);
+
+    // 2. Use useEffect to fetch data when the component mounts
+    useEffect(() => {
+        const fetchOrders = async () => {
+            try {
+                // Adjust the URL to match your backend's running port and route
+                const response = await fetch('/api/orders'); 
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                setOrders(data);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchOrders();
+    }, []); // Empty dependency array ensures this runs only once on mount
 
     //To allow user to view order details
     const handleViewDetails = (orderData) => { 
@@ -18,13 +42,24 @@ const OrderSummary = () => {
     //Switch from OrderDetails to Receipt
     const viewReceipt = () => { setView('receipt')};
 
-    //Switch back to Receipt
+    //Switch back to Details
     const returnToDetails = () => { setView('details')};
+
+    // --- Conditional Rendering for Loading/Errors ---
+    if (loading) {
+        return <div>Loading orders...</div>;
+    }
+
+    if (error) {
+        return <div>Error loading orders: {error}</div>;
+    }
+    // ------------------------------------------------
 
     if(view === 'receipt' && selectedOrder) {
         return <Receipt orderData={selectedOrder} onBack={returnToDetails} />;
     }
 
+    // 3. Update the data passed to <Orders />
     return ( <>
         <table style={{ borderCollapse: "collapse", width: "100%" }} border="1" cellPadding="8">
             <thead><tr>
@@ -37,9 +72,14 @@ const OrderSummary = () => {
                 </tr></thead>
             <tbody> {orders.length === 0 ? 
                     (<tr><td colSpan="6"> There are no orders in the database. </td>
-                    </tr>) : (orders.map(order => (<Orders key = {order.id} {...order}
+                    </tr>) : (orders.map(order => (
+                        // Pass the entire order object to the Orders component
+                        <Orders 
+                             key={order._id} 
+                             order={order} // Pass the order object directly
                              onViewDetails={() => handleViewDetails(order)}
-                    />)))} 
+                        />
+                    )))} 
             </tbody>
         </table>
 
