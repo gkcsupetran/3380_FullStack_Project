@@ -16,7 +16,7 @@ const OrderSummary = () => {
         const fetchOrders = async () => {
             try {
                 // Adjust the URL to match your backend's running port and route
-                const response = await fetch('/api/orders'); 
+                const response = await fetch('http://localhost:3000/api/orders'); 
                 
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
@@ -70,7 +70,7 @@ const OrderSummary = () => {
                     <th>Status</th>
                     <th>Action(s)</th>
                 </tr></thead>
-            <tbody> {orders.length === 0 ? 
+            <tbody>{orders.length === 0 ? 
                     (<tr><td colSpan="6"> There are no orders in the database. </td>
                     </tr>) : (orders.map(order => (
                         // Pass the entire order object to the Orders component

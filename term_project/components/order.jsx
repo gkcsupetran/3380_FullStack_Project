@@ -6,9 +6,9 @@ const Orders = ({order, onViewDetails=f=>f}) => {
     const { client, serviceType, driver, vehicle, status } = order;
 
     // Access the name fields from the populated client, driver, and vehicle objects
-    const clientName = client?.name || client; // Use a 'name' field, or fallback to the object if needed
-    const driverName = driver?.name || driver;
-    const vehicleName = vehicle?.type || vehicle; // Assuming 'type' is the field for vehicle name
+    const clientName = client?.name || 'N/A'; // Use a 'name' field, or fallback to the object if needed
+    const driverName = driver?.name || 'N/A';
+    const vehicleName = vehicle?.type || 'N/A'; // Assuming 'type' is the field for vehicle name
 
     return ( <>
         <tr>

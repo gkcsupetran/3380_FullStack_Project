@@ -7,13 +7,13 @@ const NavBar = () => {
                      ]
     
     return ( 
-        <nav class="navBar">
-            <ul class="navbar-list">
-                <li class="navbar-item"><a href="#" class="navbar-link">Home</a></li>
-                <li class="navbar-item"><a href="#" class="navbar-link">Orders</a></li>
-                <li class="navbar-item"><a href="#" class="navbar-link">Clients</a></li>
-                <li class="navbar-item"><a href="#" class="navbar-link">Drivers</a></li>
-                <li class="navbar-item"><a href="#" class="navbar-link">Vehicles</a></li>
+        <nav className="navBar">
+            <ul className="navbar-list">
+                <li className="navbar-item"><a href="#" className="navbar-link">Home</a></li>
+                <li className="navbar-item"><a href="#" className="navbar-link">Orders</a></li>
+                <li className="navbar-item"><a href="#" className="navbar-link">Clients</a></li>
+                <li className="navbar-item"><a href="#" className="navbar-link">Drivers</a></li>
+                <li className="navbar-item"><a href="#" className="navbar-link">Vehicles</a></li>
             </ul>
         </nav>
     );
